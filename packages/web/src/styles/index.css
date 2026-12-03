@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
+
+:root {
+  color-scheme: dark;
+  accent-color: #38bdf8;
+  --bg-canvas: #0b0e14;
+  --bg-panel: #111620;
+  --bg-surface: #161c28;
+  --bg-hover: #1d2536;
+  --border-subtle: #222b3c;
+  --border-strong: #2e3b52;
+  --scrollbar-thumb: #334155;
+  --scrollbar-track: #0f141e;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Native <dialog> backdrop styling */
+dialog.agentdeck-dialog {
+  margin: auto;
+  padding: 0;
+  background: transparent;
+  border: none;
+  max-width: min(680px, 92vw);
+  width: 100%;
+  overflow: visible;
+}
+
+dialog.agentdeck-dialog::backdrop {
+  background-color: rgba(4, 7, 13, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+}
+
+/* Markdown Prose Styling for Plan / Walkthrough / Replies */
+.md-prose {
+  color: #d7e0ea;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.md-prose h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #f3f7fc;
+  margin: 0.25rem 0 0.85rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #243044;
+}
+
+.md-prose h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #eef4fb;
+  margin: 1.25rem 0 0.6rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #1e2738;
+}
+
+.md-prose h3 {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #e2eaf4;
+  margin: 1rem 0 0.45rem;
+}
+
+.md-prose h4 {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin: 0.8rem 0 0.35rem;
+}
+
+.md-prose p {
+  margin: 0.5rem 0;
+}
+
+.md-prose ul,
+.md-prose ol {
+  margin: 0.5rem 0;
+  padding-left: 1.4rem;
+}
+
+.md-prose ul {
+  list-style-type: disc;
+}
+
+.md-prose ol {
+  list-style-type: decimal;
+}
+
+.md-prose li {
+  margin: 0.25rem 0;
+}
+
+.md-prose a {
+  color: #38bdf8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.md-prose a:hover {
+  color: #7dd3fc;
+}
+
+.md-prose blockquote {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.85rem;
+  border-left: 3px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.07);
+  border-radius: 0 6px 6px 0;
+  color: #cbd5e1;
+}
+
+.md-prose hr {
+  border: none;
+  border-top: 1px solid #243044;
+  margin: 1rem 0;
+}
+
+.md-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+}
+
+.md-prose th,
+.md-prose td {
+  border: 1px solid #263247;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.md-prose th {
+  background: #141b28;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.md-prose :not(pre) > code {
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 0.82em;
+  background: rgba(148, 163, 184, 0.14);
+  color: #93c5fd;
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+}
+
+.md-prose .code-block-wrap {
+  position: relative;
+  margin: 0.75rem 0;
+  border: 1px solid #263247;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0d1117;
+}
+
+.md-prose .code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 0.75rem;
+  background: #141a26;
+  border-bottom: 1px solid #222b3c;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-family: "JetBrains Mono", Consolas, monospace;
+}
+
+.md-prose .code-copy-btn {
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #2e3b52;
+  background: #1b2436;
+  color: #cbd5e1;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.md-prose .code-copy-btn:hover {
+  background: #25324a;
+  color: #ffffff;
+}
+
+.md-prose pre {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  background: #0d1117;
+}
+
+.md-prose pre code {
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}

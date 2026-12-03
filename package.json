@@ -1,0 +1,23 @@
+{
+  "name": "agentdeck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgentDeck — Multi-Agent Local Read-Only Observer & Control Console",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @agentdeck/server --filter @agentdeck/web dev",
+    "dev:server": "pnpm --filter @agentdeck/server dev",
+    "dev:web": "pnpm --filter @agentdeck/web dev",
+    "build": "pnpm --filter @agentdeck/protocol build && pnpm --filter @agentdeck/server build && pnpm --filter @agentdeck/web build",
+    "start": "pnpm --filter @agentdeck/server start",
+    "typecheck": "pnpm --filter @agentdeck/protocol typecheck && pnpm --filter @agentdeck/server typecheck && pnpm --filter @agentdeck/web typecheck",
+    "test": "pnpm --filter @agentdeck/protocol test && pnpm --filter @agentdeck/server test"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}
