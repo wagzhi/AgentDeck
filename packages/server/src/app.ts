@@ -35,17 +35,33 @@ const MIME_TYPES: Record<string, string> = {
   '.map': 'application/json; charset=utf-8',
 };
 
-const LOCALHOST_ORIGIN_RE = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
+const DEFAULT_ALLOWED_HOSTS = new Set(['localhost', '127.0.0.1', '100.72.49.52']);
+
+function isAllowedOrigin(origin: string | undefined): boolean {
+  if (!origin) return false;
+  try {
+    const parsed = new URL(origin);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+    if (DEFAULT_ALLOWED_HOSTS.has(parsed.hostname.toLowerCase())) return true;
+    const extra = (process.env.AGENTDECK_ALLOWED_HOSTS ?? '')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    return extra.includes(parsed.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
 
 export function createApp(options: CreateAppOptions): Hono {
   const app = new Hono();
   const startedAtMs = options.startedAtMs ?? Date.now();
 
-  // Strict localhost CORS for Phase 1
+  // Localhost + configured Tailscale host CORS for Phase 1
   app.use(
     '/api/*',
     cors({
-      origin: (origin) => (origin && LOCALHOST_ORIGIN_RE.test(origin) ? origin : ''),
+      origin: (origin) => (isAllowedOrigin(origin) ? origin : ''),
       allowMethods: ['GET', 'OPTIONS'],
       allowHeaders: ['Content-Type', 'Last-Event-ID'],
     })
